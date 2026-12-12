@@ -30,7 +30,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File <このフォルダ>\sale-ca
 ```
 
 - PS 5.1 用。** sale-cal.ps1 / upload-gh.ps1 を編集したら必ず UTF-8 BOM を付けて保存**(`[byte[]](0xEF,0xBB,0xBF)` を前置)。編集後は `[Parser]::ParseFile` で parse=0 を確認
-- Task Scheduler `SaleCal`(毎日 09:00)が sale-cal を実行(→ upload-gh まで連鎖)
+- Task Scheduler `SaleCal`(**月〜土 12:00**、WakeToRun=true=スリープから自動起床、起動忘れは StartWhenAvailable で実行後へ繰越し)が sale-cal を実行(→ upload-gh まで連鎖)。日曜は実行しない
 
 ## 注意
 
